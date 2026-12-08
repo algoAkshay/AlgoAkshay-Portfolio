@@ -268,7 +268,7 @@ const allSkills = SKILL_GROUPS.flatMap((g) => g.items);
           FEATURED_PROJECTS.map((project, index) => {
             const isFlipped = index % 2 === 1;
             return (
-              <article data-tilt-card class="card-surface tilt-card overflow-hidden p-4 sm:p-5">
+              <article data-tilt-card class="card-surface tilt-card p-4 sm:p-5">
                 <div class="grid items-center gap-5 md:grid-cols-12">
                   {/* Browser-framed Screenshot (alternates sides on desktop) */}
                   <div
@@ -365,9 +365,20 @@ const allSkills = SKILL_GROUPS.flatMap((g) => g.items);
                         {project.description}
                       </p>
 
-                      <ul class="mt-3.5 space-y-1.5">
+                      <dl class="mt-3 space-y-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)]/70 p-3 text-xs leading-relaxed">
+                        <div>
+                          <dt class="inline font-semibold text-[var(--text)]">Problem:</dt>{' '}
+                          <dd class="inline text-[var(--text-muted)]">{project.problem}</dd>
+                        </div>
+                        <div>
+                          <dt class="inline font-semibold text-[var(--text)]">Key decision:</dt>{' '}
+                          <dd class="inline text-[var(--text-muted)]">{project.keyDecision}</dd>
+                        </div>
+                      </dl>
+
+                      <ul class="mt-3 space-y-1">
                         {project.highlights.map((item) => (
-                          <li class="flex items-start gap-2 text-xs text-[var(--text)] sm:text-sm">
+                          <li class="flex items-start gap-2 text-xs text-[var(--text-muted)]">
                             <span
                               class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
                               aria-hidden="true"
@@ -560,16 +571,30 @@ const allSkills = SKILL_GROUPS.flatMap((g) => g.items);
             Contact
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-            Have a question or want to discuss a project? Send a message using the form or email
-            me directly at{' '}
+            Have a question or want to discuss a project? Send a message using the form or reach
+            out directly by email.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
             <a
               href={`mailto:${PROFILE.email}`}
-              class="font-medium text-[var(--accent)] hover:underline"
+              class="text-sm font-medium text-[var(--accent)] hover:underline break-all"
             >
               {PROFILE.email}
             </a>
-            .
-          </p>
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email={PROFILE.email}
+              class="inline-flex min-w-[6.25rem] items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] px-2.5 py-1 text-xs font-medium text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+            >
+              Copy email
+            </button>
+          </div>
+          <p
+            id="copy-email-status"
+            aria-live="polite"
+            class="mt-1.5 min-h-[1.25rem] text-xs text-[var(--text-faint)]"
+          ></p>
         </div>
 
         <div class="md:col-span-7">
@@ -811,6 +836,47 @@ const allSkills = SKILL_GROUPS.flatMap((g) => g.items);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
+      }
+    });
+
+    const copyEmailBtn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+    const copyEmailStatus = document.getElementById('copy-email-status');
+    let copyResetTimer: number | undefined;
+
+    copyEmailBtn?.addEventListener('click', async () => {
+      const emailAddress = copyEmailBtn.dataset.email ?? '';
+      if (!emailAddress) return;
+
+      if (copyResetTimer !== undefined) {
+        window.clearTimeout(copyResetTimer);
+      }
+
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+          throw new Error('Clipboard API unavailable');
+        }
+        await navigator.clipboard.writeText(emailAddress);
+        copyEmailBtn.textContent = 'Copied!';
+        if (copyEmailStatus) {
+          copyEmailStatus.classList.remove('text-red-600', 'dark:text-red-400');
+          copyEmailStatus.classList.add('sr-only');
+          copyEmailStatus.textContent = 'Copied!';
+        }
+        copyResetTimer = window.setTimeout(() => {
+          copyEmailBtn.textContent = 'Copy email';
+          if (copyEmailStatus) {
+            copyEmailStatus.textContent = '';
+            copyEmailStatus.classList.remove('sr-only');
+          }
+          copyResetTimer = undefined;
+        }, 2000);
+      } catch {
+        copyEmailBtn.textContent = 'Copy email';
+        if (copyEmailStatus) {
+          copyEmailStatus.classList.remove('sr-only');
+          copyEmailStatus.classList.add('text-red-600', 'dark:text-red-400');
+          copyEmailStatus.textContent = 'Copy failed, please select the address';
+        }
       }
     });
   </script>

@@ -12,6 +12,8 @@ export interface StatItem {
 export interface FeaturedProject {
   title: string;
   description: string;
+  problem: string;
+  keyDecision: string;
   highlights: string[];
   tags: string[];
   github: string;
@@ -72,6 +74,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: 'Carrot on Cloud',
     description:
       'Codeforces rating predictions, computed on a server and shared with everyone.',
+    problem: 'Calculating rating predictions in every browser repeats the same heavy work.',
+    keyDecision:
+      'Compute on a shared server, with a Redis lock so concurrent requests do not recalculate the same contest.',
     highlights: [
       'Redis distributed lock',
       'Cached results with background refresh',
@@ -87,6 +92,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     title: 'Helix',
     description: 'A local-first shared memory for AI coding agents.',
+    problem: 'AI coding agents forget project context between sessions and tools.',
+    keyDecision:
+      'Close replaced facts with a timestamp instead of overwriting them, so history stays queryable.',
     highlights: [
       '12 MCP tools',
       'Hybrid search on SQLite',
@@ -102,6 +110,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     title: 'IIITL Mess Portal',
     description: 'Meal coupons, payments and QR check-ins for a college mess.',
+    problem: 'Retried payments or repeated scans must not credit or redeem a coupon twice.',
+    keyDecision: 'Use atomic database updates for order fulfillment and coupon redemption.',
     highlights: [
       'Razorpay payments',
       'QR meal check-in',
