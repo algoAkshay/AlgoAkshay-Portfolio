@@ -1,0 +1,659 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import {
+  PROFILE,
+  FEATURED_PROJECTS,
+  OTHER_PROJECTS,
+  SKILL_GROUPS,
+  ACHIEVEMENTS,
+  EDUCATION,
+} from '../data/portfolio';
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<Layout>
+  <div class="mx-auto max-w-[960px] px-4 sm:px-6">
+    <!-- 1. Hero -->
+    <section class="py-14 sm:py-20 border-b border-[var(--border)]">
+      <div class="max-w-2xl">
+        <h1 class="text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+          {PROFILE.name}
+        </h1>
+        <p class="mt-3 text-base text-[var(--text-muted)] sm:text-lg">
+          {PROFILE.tagline}
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+          >
+            View Projects
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+
+          <a
+            href={PROFILE.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+          >
+            <svg
+              class="h-4 w-4 text-[var(--text-muted)]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M10 9H8" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
+            </svg>
+            Resume
+          </a>
+
+          <div class="flex items-center gap-1.5 pl-1">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+            </a>
+
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email"
+              title={PROFILE.email}
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About -->
+    <section id="about" class="scroll-mt-20 py-12 border-b border-[var(--border)] reveal">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+        About
+      </h2>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text)]">
+        {PROFILE.about}
+      </p>
+    </section>
+
+    <!-- 3. Featured Projects -->
+    <section id="projects" class="scroll-mt-20 py-12 border-b border-[var(--border)]">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+          Featured Projects
+        </h2>
+      </div>
+
+      <div class="mt-5 grid gap-6">
+        {
+          FEATURED_PROJECTS.map((project) => (
+            <article class="card-surface overflow-hidden reveal">
+              <div class="grid md:grid-cols-12">
+                <div class="border-b border-[var(--border)] bg-[var(--bg-subtle)] md:col-span-5 md:border-b-0 md:border-r">
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width={960}
+                    format="webp"
+                    quality={85}
+                    class="h-52 w-full object-cover object-top md:h-full"
+                  />
+                </div>
+
+                <div class="flex flex-col justify-between p-5 sm:p-6 md:col-span-7">
+                  <div>
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                      <h3 class="text-lg font-semibold tracking-tight text-[var(--text)]">
+                        {project.title}
+                      </h3>
+
+                      <div class="flex items-center gap-3 text-sm">
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text)]"
+                        >
+                          GitHub
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M7 7h10v10" />
+                            <path d="M7 17 17 7" />
+                          </svg>
+                        </a>
+
+                        {project.website && (
+                          <a
+                            href={project.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 font-medium text-[var(--accent)] transition-colors duration-150 hover:text-[var(--accent-hover)]"
+                          >
+                            Website
+                            <svg
+                              class="h-3.5 w-3.5"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.75"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div class="mt-5 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- 4. Other Projects -->
+      <div class="mt-10">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+          Other Projects
+        </h3>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {
+            OTHER_PROJECTS.map((project) => (
+              <article class="card-surface flex flex-col justify-between p-5 reveal">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-base font-semibold tracking-tight text-[var(--text)]">
+                      {project.title}
+                    </h4>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text)]"
+                    >
+                      GitHub
+                      <svg
+                        class="h-3.5 w-3.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  </div>
+                  <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Skills -->
+    <section id="skills" class="scroll-mt-20 py-12 border-b border-[var(--border)] reveal">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+        Skills
+      </h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          SKILL_GROUPS.map((group) => (
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+              <h3 class="text-xs font-semibold text-[var(--text-muted)]">{group.category}</h3>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text)]">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 6. Achievements & 7. Education -->
+    <section id="achievements" class="scroll-mt-20 py-12 border-b border-[var(--border)]">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-7 reveal">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+            Achievements
+          </h2>
+          <ul class="mt-4 space-y-2.5">
+            {
+              ACHIEVEMENTS.map((item) => (
+                <li class="flex items-start gap-2.5 text-sm text-[var(--text)]">
+                  <span
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span class="font-medium">{item.label}</span>
+                    )}
+                    {item.detail && (
+                      <span class="text-[var(--text-muted)]"> ({item.detail})</span>
+                    )}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="md:col-span-5 reveal">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+            Education
+          </h2>
+          <div class="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <h3 class="text-base font-semibold text-[var(--text)]">{EDUCATION.institution}</h3>
+            <p class="mt-1 text-sm text-[var(--text-muted)]">{EDUCATION.degree}</p>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-[var(--text-faint)]">
+              <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-medium text-[var(--text)]">
+                {EDUCATION.cgpa}
+              </span>
+              <span>{EDUCATION.period}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section id="contact" class="scroll-mt-20 py-14 reveal">
+      <div class="grid gap-8 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+            Contact
+          </h2>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight text-[var(--text)]">
+            Send a message
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Have a question or want to discuss a project? Reach out using the form or email me
+            directly at{' '}
+            <a
+              href={`mailto:${PROFILE.email}`}
+              class="font-medium text-[var(--accent)] hover:underline"
+            >
+              {PROFILE.email}
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="md:col-span-7">
+          <form
+            id="contact-form"
+            data-access-key={web3formsKey}
+            novalidate
+            class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+          >
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  for="contact-email"
+                  class="block text-xs font-medium text-[var(--text-muted)]"
+                >
+                  Email <span class="text-[var(--accent)]">*</span>
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  class="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="contact-name"
+                  class="block text-xs font-medium text-[var(--text-muted)]"
+                >
+                  Name <span class="text-[var(--text-faint)]">(optional)</span>
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your name"
+                  class="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-center justify-between">
+                <label
+                  for="contact-message"
+                  class="block text-xs font-medium text-[var(--text-muted)]"
+                >
+                  Message <span class="text-[var(--accent)]">*</span>
+                </label>
+                <span id="message-count" class="text-xs text-[var(--text-faint)]">
+                  0 / 2000
+                </span>
+              </div>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                maxlength="2000"
+                rows="4"
+                placeholder="Write your message..."
+                class="mt-1.5 w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div
+              id="form-status"
+              role="status"
+              aria-live="polite"
+              class="mt-3 hidden rounded-lg border px-3 py-2 text-sm"
+            ></div>
+
+            <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                id="contact-submit"
+                type="submit"
+                class="inline-flex items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              >
+                Send message
+              </button>
+              <p class="text-xs text-[var(--text-faint)]">
+                Your email is used only to reply to you.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const emailInput = document.getElementById('contact-email') as HTMLInputElement | null;
+    const nameInput = document.getElementById('contact-name') as HTMLInputElement | null;
+    const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+    const messageCount = document.getElementById('message-count');
+    const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+    const statusBox = document.getElementById('form-status');
+
+    function showStatus(type: 'success' | 'error', text: string) {
+      if (!statusBox) return;
+      statusBox.textContent = text;
+      statusBox.classList.remove(
+        'hidden',
+        'border-emerald-200',
+        'bg-emerald-50',
+        'text-emerald-800',
+        'dark:border-emerald-800/60',
+        'dark:bg-emerald-950/40',
+        'dark:text-emerald-300',
+        'border-red-200',
+        'bg-red-50',
+        'text-red-800',
+        'dark:border-red-800/60',
+        'dark:bg-red-950/40',
+        'dark:text-red-300'
+      );
+
+      if (type === 'success') {
+        statusBox.classList.add(
+          'border-emerald-200',
+          'bg-emerald-50',
+          'text-emerald-800',
+          'dark:border-emerald-800/60',
+          'dark:bg-emerald-950/40',
+          'dark:text-emerald-300'
+        );
+      } else {
+        statusBox.classList.add(
+          'border-red-200',
+          'bg-red-50',
+          'text-red-800',
+          'dark:border-red-800/60',
+          'dark:bg-red-950/40',
+          'dark:text-red-300'
+        );
+      }
+    }
+
+    function hideStatus() {
+      statusBox?.classList.add('hidden');
+    }
+
+    messageInput?.addEventListener('input', () => {
+      if (messageCount) {
+        messageCount.textContent = `${messageInput.value.length} / 2000`;
+      }
+    });
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      hideStatus();
+
+      if (!emailInput || !messageInput || !submitBtn) return;
+
+      const email = emailInput.value.trim();
+      const name = nameInput?.value.trim() ?? '';
+      const message = messageInput.value.trim();
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus('error', 'Please enter a valid email address.');
+        emailInput.focus();
+        return;
+      }
+
+      if (!message) {
+        showStatus('error', 'Please enter a message.');
+        messageInput.focus();
+        return;
+      }
+
+      if (message.length > 2000) {
+        showStatus('error', 'Message must be 2000 characters or fewer.');
+        messageInput.focus();
+        return;
+      }
+
+      const accessKey = form.dataset.accessKey ?? '';
+      if (!accessKey) {
+        showStatus('error', 'Contact form is not configured. Please email directly.');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('access_key', accessKey);
+      formData.append('email', email);
+      formData.append('replyto', email);
+      formData.append('subject', 'Portfolio message');
+      if (name) {
+        formData.append('name', name);
+      }
+      formData.append('message', message);
+
+      const botcheck = form.querySelector<HTMLInputElement>('input[name="botcheck"]');
+      if (botcheck?.checked) {
+        formData.append('botcheck', 'true');
+      }
+
+      submitBtn.disabled = true;
+      const originalLabel = submitBtn.textContent ?? 'Send message';
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+
+        let data: { success?: boolean; message?: string } | null = null;
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+
+        if (response.ok && data?.success === true) {
+          showStatus('success', 'Message sent. Thanks for reaching out.');
+          form.reset();
+          if (messageCount) {
+            messageCount.textContent = '0 / 2000';
+          }
+        } else {
+          showStatus(
+            'error',
+            data?.message || 'Could not send message. Please try again or email directly.'
+          );
+        }
+      } catch {
+        showStatus(
+          'error',
+          'Network error while sending message. Your text was kept — please try again.'
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+  </script>
+</Layout>
