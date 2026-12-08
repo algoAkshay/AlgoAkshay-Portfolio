@@ -1,87 +1,87 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import {
   PROFILE,
+  STATS,
   FEATURED_PROJECTS,
   OTHER_PROJECTS,
   SKILL_GROUPS,
-  ACHIEVEMENTS,
+  ACHIEVEMENT_HIGHLIGHT,
   EDUCATION,
 } from '../data/portfolio';
 
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const hasPhoto = fs.existsSync(path.resolve('public/photo.jpg'));
+const allSkills = SKILL_GROUPS.flatMap((g) => g.items);
 ---
 
 <Layout>
   <div class="mx-auto max-w-[960px] px-4 sm:px-6">
     <!-- 1. Hero -->
-    <section class="py-14 sm:py-20 border-b border-[var(--border)]">
-      <div class="max-w-2xl">
-        <h1 class="text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
-          {PROFILE.name}
-        </h1>
-        <p class="mt-3 text-base text-[var(--text-muted)] sm:text-lg">
-          {PROFILE.tagline}
-        </p>
-
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href="#projects"
-            class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--accent-hover)]"
-          >
-            View Projects
-            <svg
-              class="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+    <section class="py-10 sm:py-14 border-b border-[var(--border)]">
+      <div class="grid items-center gap-8 md:grid-cols-12">
+        <div class="md:col-span-7">
+          <div class="flex flex-wrap items-center gap-3">
+            {
+              hasPhoto && (
+                <img
+                  src="/photo.jpg"
+                  alt={PROFILE.name}
+                  width="56"
+                  height="56"
+                  class="h-14 w-14 rounded-2xl border border-[var(--border-strong)] object-cover shadow-sm"
+                />
+              )
+            }
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]"
             >
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              {PROFILE.badge}
+            </span>
+          </div>
 
-          <a
-            href={PROFILE.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+          <h1
+            class="mt-4 text-4xl font-bold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
           >
-            <svg
-              class="h-4 w-4 text-[var(--text-muted)]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-              <path d="M10 9H8" />
-              <path d="M16 13H8" />
-              <path d="M16 17H8" />
-            </svg>
-            Resume
-          </a>
+            {PROFILE.name}
+          </h1>
+          <p class="mt-3 text-base text-[var(--text-muted)] sm:text-lg">
+            {PROFILE.tagline}
+          </p>
 
-          <div class="flex items-center gap-1.5 pl-1">
+          <div class="mt-6 flex flex-wrap items-center gap-3">
             <a
-              href={PROFILE.github}
+              href="#projects"
+              class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+            >
+              View Projects
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href={PROFILE.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
             >
               <svg
-                class="h-4 w-4"
+                class="h-4 w-4 text-[var(--text-muted)]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -90,136 +90,236 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-                />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                <path d="M10 9H8" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
               </svg>
+              Resume
             </a>
 
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
-            >
-              <svg
-                class="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
+            <div class="flex items-center gap-1.5 pl-1">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
               >
-                <path
-                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </a>
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                  />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </a>
 
-            <a
-              href={`mailto:${PROFILE.email}`}
-              aria-label="Email"
-              title={PROFILE.email}
-              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
-            >
-              <svg
-                class="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
               >
-                <rect width="20" height="16" x="2" y="4" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-            </a>
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+
+              <a
+                href={`mailto:${PROFILE.email}`}
+                aria-label="Email"
+                title={PROFILE.email}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              >
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
+
+        <!-- Hero 3D Interactive Distributed Globe -->
+        <div class="md:col-span-5">
+          <div
+            class="frosted-panel relative flex h-[260px] sm:h-[310px] w-full items-center justify-center overflow-hidden"
+          >
+            <canvas
+              id="hero-canvas"
+              aria-label="Interactive 3D wireframe globe of connected nodes"
+              class="h-full w-full block"
+            ></canvas>
+            <span
+              class="pointer-events-none absolute bottom-2.5 right-3 hidden text-[11px] font-medium text-[var(--text-faint)] md:block"
+            >
+              Drag to rotate
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitive Programming Stats Cards -->
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {
+          STATS.map((stat) =>
+            stat.url ? (
+              <a
+                href={stat.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-gsap-stat
+                class="card-surface group flex flex-col justify-between p-4 transition-colors duration-150 hover:border-[var(--accent-border)]"
+              >
+                <span class="flex items-center justify-between text-xs font-medium text-[var(--text-muted)]">
+                  <span>{stat.label}</span>
+                  <svg
+                    class="h-3.5 w-3.5 text-[var(--text-faint)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </span>
+                <span class="mt-2 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+                  {stat.value}
+                </span>
+              </a>
+            ) : (
+              <div data-gsap-stat class="card-surface flex flex-col justify-between p-4">
+                <span class="text-xs font-medium text-[var(--text-muted)]">{stat.label}</span>
+                <span class="mt-2 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+                  {stat.value}
+                </span>
+              </div>
+            )
+          )
+        }
       </div>
     </section>
 
     <!-- 2. About -->
-    <section id="about" class="scroll-mt-20 py-12 border-b border-[var(--border)] reveal">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
-        About
-      </h2>
-      <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text)]">
-        {PROFILE.about}
-      </p>
+    <section
+      id="about"
+      data-gsap-section
+      class="scroll-mt-16 py-10 border-b border-[var(--border)]"
+    >
+      <div class="frosted-panel p-5 sm:p-6">
+        <h2 class="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">About</h2>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+          {PROFILE.about}
+        </p>
+      </div>
     </section>
 
     <!-- 3. Featured Projects -->
-    <section id="projects" class="scroll-mt-20 py-12 border-b border-[var(--border)]">
-      <div class="flex items-baseline justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
-          Featured Projects
-        </h2>
-      </div>
+    <section
+      id="projects"
+      data-gsap-section
+      class="scroll-mt-16 py-10 border-b border-[var(--border)]"
+    >
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+        Featured Projects
+      </h2>
 
-      <div class="mt-5 grid gap-6">
+      <div class="mt-5 grid gap-5">
         {
-          FEATURED_PROJECTS.map((project) => (
-            <article class="card-surface overflow-hidden reveal">
-              <div class="grid md:grid-cols-12">
-                <div class="border-b border-[var(--border)] bg-[var(--bg-subtle)] md:col-span-5 md:border-b-0 md:border-r">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width={960}
-                    format="webp"
-                    quality={85}
-                    class="h-52 w-full object-cover object-top md:h-full"
-                  />
-                </div>
+          FEATURED_PROJECTS.map((project, index) => {
+            const isFlipped = index % 2 === 1;
+            return (
+              <article data-tilt-card class="card-surface tilt-card overflow-hidden p-4 sm:p-5">
+                <div class="grid items-center gap-5 md:grid-cols-12">
+                  {/* Browser-framed Screenshot (alternates sides on desktop) */}
+                  <div
+                    class:list={[
+                      'tilt-layer-frame md:col-span-6',
+                      isFlipped ? 'md:order-2' : 'md:order-1',
+                    ]}
+                  >
+                    <div class="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] shadow-sm">
+                      <div class="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--surface-solid)] px-3 py-2">
+                        <div class="flex items-center gap-1.5" aria-hidden="true">
+                          <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                          <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                          <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                        </div>
+                        <span class="truncate rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-faint)]">
+                          {project.frameUrl}
+                        </span>
+                      </div>
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width={960}
+                        format="webp"
+                        quality={85}
+                        class="h-48 w-full object-cover object-top sm:h-56"
+                      />
+                    </div>
+                  </div>
 
-                <div class="flex flex-col justify-between p-5 sm:p-6 md:col-span-7">
-                  <div>
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                      <h3 class="text-lg font-semibold tracking-tight text-[var(--text)]">
-                        {project.title}
-                      </h3>
+                  {/* Project Details */}
+                  <div
+                    class:list={[
+                      'flex flex-col justify-between md:col-span-6',
+                      isFlipped ? 'md:order-1' : 'md:order-2',
+                    ]}
+                  >
+                    <div>
+                      <div class="tilt-layer-title flex flex-wrap items-start justify-between gap-2">
+                        <h3 class="text-xl font-semibold tracking-tight text-[var(--text)]">
+                          {project.title}
+                        </h3>
 
-                      <div class="flex items-center gap-3 text-sm">
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1 font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text)]"
-                        >
-                          GitHub
-                          <svg
-                            class="h-3.5 w-3.5"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M7 7h10v10" />
-                            <path d="M7 17 17 7" />
-                          </svg>
-                        </a>
-
-                        {project.website && (
+                        <div class="flex items-center gap-3 text-sm">
                           <a
-                            href={project.website}
+                            href={project.github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1 font-medium text-[var(--accent)] transition-colors duration-150 hover:text-[var(--accent-hover)]"
+                            class="inline-flex items-center gap-1 font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text)]"
                           >
-                            Website
+                            GitHub
                             <svg
                               class="h-3.5 w-3.5"
                               viewBox="0 0 24 24"
@@ -234,40 +334,74 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                               <path d="M7 17 17 7" />
                             </svg>
                           </a>
-                        )}
+
+                          {project.website && (
+                            <a
+                              href={project.website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1 font-medium text-[var(--accent)] transition-colors duration-150 hover:text-[var(--accent-hover)]"
+                            >
+                              Website
+                              <svg
+                                class="h-3.5 w-3.5"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M7 7h10v10" />
+                                <path d="M7 17 17 7" />
+                              </svg>
+                            </a>
+                          )}
+                        </div>
                       </div>
+
+                      <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                        {project.description}
+                      </p>
+
+                      <ul class="mt-3.5 space-y-1.5">
+                        {project.highlights.map((item) => (
+                          <li class="flex items-start gap-2 text-xs text-[var(--text)] sm:text-sm">
+                            <span
+                              class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div class="mt-5 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]">
-                        {tag}
-                      </span>
-                    ))}
+                    <div class="tilt-layer-tags mt-4 flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
-          ))
+              </article>
+            );
+          })
         }
       </div>
 
       <!-- 4. Other Projects -->
-      <div class="mt-10">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
-          Other Projects
-        </h3>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div class="mt-8">
+        <h3 class="text-lg font-semibold tracking-tight text-[var(--text)]">Other Projects</h3>
+        <div class="mt-3.5 grid gap-4 sm:grid-cols-2">
           {
             OTHER_PROJECTS.map((project) => (
-              <article class="card-surface flex flex-col justify-between p-5 reveal">
+              <article data-tilt-card class="card-surface tilt-card flex flex-col justify-between p-5">
                 <div>
-                  <div class="flex items-start justify-between gap-2">
+                  <div class="tilt-layer-title flex items-start justify-between gap-2">
                     <h4 class="text-base font-semibold tracking-tight text-[var(--text)]">
                       {project.title}
                     </h4>
@@ -298,7 +432,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                   </p>
                 </div>
 
-                <div class="mt-4 flex flex-wrap gap-1.5">
+                <div class="tilt-layer-tags mt-4 flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
                     <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]">
                       {tag}
@@ -312,98 +446,122 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
       </div>
     </section>
 
-    <!-- 5. Skills -->
-    <section id="skills" class="scroll-mt-20 py-12 border-b border-[var(--border)] reveal">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
-        Skills
-      </h2>
-      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          SKILL_GROUPS.map((group) => (
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-              <h3 class="text-xs font-semibold text-[var(--text-muted)]">{group.category}</h3>
-              <div class="mt-2.5 flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text)]">
-                    {item}
-                  </span>
-                ))}
+    <!-- 5. Skills: Interactive 3D Tag Sphere + Grouped List -->
+    <section
+      id="skills"
+      data-gsap-section
+      class="scroll-mt-16 py-10 border-b border-[var(--border)]"
+    >
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">Skills</h2>
+
+      <div class="mt-5 grid items-center gap-5 lg:grid-cols-12">
+        <!-- 3D Tag Sphere -->
+        <div class="lg:col-span-5">
+          <div
+            id="skills-sphere"
+            aria-label="Interactive 3D skills tag sphere"
+            class="frosted-panel relative h-[280px] sm:h-[310px] w-full overflow-hidden select-none"
+          >
+            {
+              allSkills.map((skill) => (
+                <span
+                  data-sphere-tag
+                  tabindex="0"
+                  class="absolute top-1/2 left-1/2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] px-2.5 py-1 text-xs font-medium text-[var(--text)] shadow-sm transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] focus:border-[var(--accent)] focus:text-[var(--accent)]"
+                >
+                  {skill}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Grouped Text List for Readability -->
+        <div class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          {
+            SKILL_GROUPS.map((group) => (
+              <div class="frosted-panel p-4">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+                  {group.category}
+                </h3>
+                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text)]">
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))
-        }
+            ))
+          }
+        </div>
       </div>
     </section>
 
-    <!-- 6. Achievements & 7. Education -->
-    <section id="achievements" class="scroll-mt-20 py-12 border-b border-[var(--border)]">
-      <div class="grid gap-10 md:grid-cols-12">
-        <div class="md:col-span-7 reveal">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
-            Achievements
-          </h2>
-          <ul class="mt-4 space-y-2.5">
-            {
-              ACHIEVEMENTS.map((item) => (
-                <li class="flex items-start gap-2.5 text-sm text-[var(--text)]">
-                  <span
-                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {item.url ? (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <span class="font-medium">{item.label}</span>
-                    )}
-                    {item.detail && (
-                      <span class="text-[var(--text-muted)]"> ({item.detail})</span>
-                    )}
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <div class="md:col-span-5 reveal">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
-            Education
-          </h2>
-          <div class="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-            <h3 class="text-base font-semibold text-[var(--text)]">{EDUCATION.institution}</h3>
-            <p class="mt-1 text-sm text-[var(--text-muted)]">{EDUCATION.degree}</p>
-            <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-[var(--text-faint)]">
-              <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-medium text-[var(--text)]">
-                {EDUCATION.cgpa}
-              </span>
-              <span>{EDUCATION.period}</span>
-            </div>
+    <!-- 6. Achievements -->
+    <section
+      id="achievements"
+      data-gsap-section
+      class="scroll-mt-16 py-10 border-b border-[var(--border)]"
+    >
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+        Achievements
+      </h2>
+      <div class="mt-5 frosted-panel p-5 sm:p-6">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span
+              class="inline-flex items-center rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-medium text-[var(--accent)]"
+            >
+              Highlight
+            </span>
+            <h3 class="mt-2 text-lg font-semibold tracking-tight text-[var(--text)]">
+              {ACHIEVEMENT_HIGHLIGHT.title}
+            </h3>
           </div>
+          <p class="text-sm font-medium text-[var(--text-muted)]">
+            {ACHIEVEMENT_HIGHLIGHT.detail}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Education (before Contact, no CGPA) -->
+    <section
+      id="education"
+      data-gsap-section
+      class="scroll-mt-16 py-10 border-b border-[var(--border)]"
+    >
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+        Education
+      </h2>
+      <div class="mt-5 frosted-panel p-5 sm:p-6">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h3 class="text-lg font-semibold tracking-tight text-[var(--text)]">
+              {EDUCATION.institution}
+            </h3>
+            <p class="mt-1 text-sm text-[var(--text-muted)]">{EDUCATION.degree}</p>
+          </div>
+          <span
+            class="inline-flex w-fit rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)]"
+          >
+            {EDUCATION.period}
+          </span>
         </div>
       </div>
     </section>
 
     <!-- 8. Contact -->
-    <section id="contact" class="scroll-mt-20 py-14 reveal">
-      <div class="grid gap-8 md:grid-cols-12">
+    <section id="contact" data-gsap-section class="scroll-mt-16 py-10">
+      <div class="grid gap-6 md:grid-cols-12">
         <div class="md:col-span-5">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+          <h2 class="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
             Contact
           </h2>
-          <h3 class="mt-3 text-xl font-semibold tracking-tight text-[var(--text)]">
-            Send a message
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Have a question or want to discuss a project? Reach out using the form or email me
-            directly at{' '}
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+            Have a question or want to discuss a project? Send a message using the form or email
+            me directly at{' '}
             <a
               href={`mailto:${PROFILE.email}`}
               class="font-medium text-[var(--accent)] hover:underline"
@@ -419,7 +577,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
             id="contact-form"
             data-access-key={web3formsKey}
             novalidate
-            class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+            class="frosted-panel p-5 sm:p-6"
           >
             <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -438,7 +596,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                   required
                   autocomplete="email"
                   placeholder="you@example.com"
-                  class="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
+                  class="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
 
@@ -455,7 +613,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                   type="text"
                   autocomplete="name"
                   placeholder="Your name"
-                  class="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
+                  class="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
             </div>
@@ -479,7 +637,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                 maxlength="2000"
                 rows="4"
                 placeholder="Write your message..."
-                class="mt-1.5 w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
+                class="mt-1.5 w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none"
               ></textarea>
             </div>
 

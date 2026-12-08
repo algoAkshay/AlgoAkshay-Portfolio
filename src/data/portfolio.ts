@@ -3,12 +3,20 @@ import helixScreenshot from '../assets/helix.png';
 import messPortalPlaceholder from '../assets/mess-portal.png';
 import type { ImageMetadata } from 'astro';
 
+export interface StatItem {
+  label: string;
+  value: string;
+  url?: string;
+}
+
 export interface FeaturedProject {
   title: string;
   description: string;
+  highlights: string[];
   tags: string[];
   github: string;
   website?: string;
+  frameUrl: string;
   image: ImageMetadata;
   imageAlt: string;
 }
@@ -25,15 +33,10 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface Achievement {
-  label: string;
-  detail?: string;
-  url?: string;
-}
-
 export const PROFILE = {
   name: 'Akshay Kumar',
   tagline: 'Backend and systems developer · B.Tech CSB, IIIT Lucknow, 2027',
+  badge: 'Open to SDE roles · 2027',
   about:
     'I build backend systems and developer tools. I enjoy problems around caching, concurrency and data, and I practise competitive programming.',
   github: 'https://github.com/algoAkshay',
@@ -42,31 +45,71 @@ export const PROFILE = {
   resumePath: '/resume.pdf',
 } as const;
 
+export const STATS: StatItem[] = [
+  {
+    label: 'LeetCode Knight',
+    value: '1872',
+    url: 'https://leetcode.com/u/RecursiveSoul_07/',
+  },
+  {
+    label: 'Codeforces Specialist',
+    value: '1518',
+    url: 'https://codeforces.com/profile/camavinga',
+  },
+  {
+    label: 'CodeChef 4-star',
+    value: '1831',
+    url: 'https://www.codechef.com/users/akshay_071825',
+  },
+  {
+    label: 'Problems Solved',
+    value: '1400+',
+  },
+];
+
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     title: 'Carrot on Cloud',
     description:
       'Codeforces rating predictions, computed on a server and shared with everyone.',
+    highlights: [
+      'Redis distributed lock',
+      'Cached results with background refresh',
+      'Chrome extension',
+    ],
     tags: ['Node.js', 'Express', 'Redis', 'MySQL', 'Chrome Extension'],
     github: 'https://github.com/algoAkshay/Carrot-on-Cloud',
     website: 'https://carrot-on-cloud.algoakshay.workers.dev/',
+    frameUrl: 'carrot-on-cloud.algoakshay.workers.dev',
     image: carrotStandings,
     imageAlt: 'Carrot on Cloud standings and rating prediction view',
   },
   {
     title: 'Helix',
     description: 'A local-first shared memory for AI coding agents.',
+    highlights: [
+      '12 MCP tools',
+      'Hybrid search on SQLite',
+      'Signed, encrypted export',
+    ],
     tags: ['Python', 'SQLite', 'MCP'],
     github: 'https://github.com/algoAkshay/helix',
     website: 'https://helix-site.algoakshay.workers.dev/',
+    frameUrl: 'helix-site.algoakshay.workers.dev',
     image: helixScreenshot,
     imageAlt: 'Helix website showing local-first shared memory for AI coding agents',
   },
   {
     title: 'IIITL Mess Portal',
     description: 'Meal coupons, payments and QR check-ins for a college mess.',
+    highlights: [
+      'Razorpay payments',
+      'QR meal check-in',
+      'Google sign-in',
+    ],
     tags: ['React', 'Node.js', 'MongoDB', 'Razorpay'],
     github: 'https://github.com/algoAkshay/IIITL-Mess-Portal',
+    frameUrl: 'github.com/algoAkshay/IIITL-Mess-Portal',
     image: messPortalPlaceholder,
     imageAlt: 'IIITL Mess Portal meal coupon and QR check-in interface preview',
   },
@@ -111,31 +154,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-export const ACHIEVEMENTS: Achievement[] = [
-  {
-    label: 'LeetCode Knight 1872',
-    url: 'https://leetcode.com/u/RecursiveSoul_07/',
-  },
-  {
-    label: 'Codeforces Specialist 1518',
-    url: 'https://codeforces.com/profile/camavinga',
-  },
-  {
-    label: 'CodeChef 4-star 1831',
-    url: 'https://www.codechef.com/users/akshay_071825',
-  },
-  {
-    label: '1400+ problems solved',
-  },
-  {
-    label: 'Amazon ML Summer School 2025',
-    detail: 'top 3,000 nationally',
-  },
-];
+export const ACHIEVEMENT_HIGHLIGHT = {
+  title: 'Amazon ML Summer School 2025',
+  detail: 'Top 3,000 nationally',
+} as const;
 
 export const EDUCATION = {
-  institution: 'IIIT Lucknow',
+  institution: 'Indian Institute of Information Technology, Lucknow',
   degree: 'B.Tech in Computer Science and Business',
-  cgpa: 'CGPA 8.06/10',
-  period: 'Aug 2023 - Jun 2027 (expected)',
+  period: 'Aug 2023 - Jun 2027 (Expected)',
 } as const;

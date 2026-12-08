@@ -12,8 +12,23 @@ const {
   description = `${PROFILE.tagline}. ${PROFILE.about}`,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://akshay-portfolio.algoakshay.workers.dev');
-const ogImageUrl = new URL('/og-image.png', Astro.site ?? 'https://akshay-portfolio.algoakshay.workers.dev');
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? 'https://akshay-portfolio.algoakshay.workers.dev'
+);
+const ogImageUrl = new URL(
+  '/og-image.png',
+  Astro.site ?? 'https://akshay-portfolio.algoakshay.workers.dev'
+);
+
+const navItems = [
+  { label: 'About', href: '/#about', section: 'about' },
+  { label: 'Projects', href: '/#projects', section: 'projects' },
+  { label: 'Skills', href: '/#skills', section: 'skills' },
+  { label: 'Achievements', href: '/#achievements', section: 'achievements' },
+  { label: 'Education', href: '/#education', section: 'education' },
+  { label: 'Contact', href: '/#contact', section: 'contact' },
+];
 ---
 
 <!doctype html>
@@ -63,210 +78,183 @@ const ogImageUrl = new URL('/og-image.png', Astro.site ?? 'https://akshay-portfo
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col">
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[var(--accent)] focus:text-white focus:text-sm focus:font-medium"
-    >
-      Skip to content
-    </a>
+  <body class="min-h-screen relative">
+    <!-- Fixed 3D Distributed Network Canvas -->
+    <canvas
+      id="bg-canvas"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-0 h-full w-full"
+    ></canvas>
 
-    <header
-      class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md"
-    >
-      <div class="mx-auto flex max-w-[960px] items-center justify-between px-4 py-3 sm:px-6">
-        <a
-          href="/"
-          class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
+    <div class="relative z-10 flex min-h-screen flex-col">
+      <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[var(--accent)] focus:text-white focus:text-sm focus:font-medium"
+      >
+        Skip to content
+      </a>
+
+      <header
+        class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur-md"
+      >
+        <div class="mx-auto flex max-w-[960px] items-center justify-between px-4 py-2.5 sm:px-6">
+          <a
+            href="/"
+            class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)]"
+          >
+            <span
+              class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-xs font-bold tracking-tight"
+              aria-hidden="true"
+            >
+              AK
+            </span>
+            <span>Akshay Kumar</span>
+          </a>
+
+          <div class="flex items-center gap-1 sm:gap-2">
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-0.5">
+              {
+                navItems.map((item) => (
+                  <a
+                    href={item.href}
+                    data-nav-link
+                    data-section-id={item.section}
+                    class="nav-link rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
+                  >
+                    {item.label}
+                  </a>
+                ))
+              }
+            </nav>
+
+            <button
+              id="theme-toggle"
+              type="button"
+              aria-label="Toggle color theme"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] cursor-pointer"
+            >
+              <svg
+                id="theme-icon-sun"
+                class="hidden h-4 w-4 dark:block"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <svg
+                id="theme-icon-moon"
+                class="block h-4 w-4 dark:hidden"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-solid)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] md:hidden cursor-pointer"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="4" x2="20" y1="7" y2="7" />
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="17" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          class="hidden border-t border-[var(--border)] bg-[var(--nav-bg)] px-4 py-2 backdrop-blur-md md:hidden"
         >
-          <span
-            class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-xs font-bold tracking-tight"
-            aria-hidden="true"
-          >
-            AK
-          </span>
-          <span>Akshay Kumar</span>
-        </a>
+          <div class="flex flex-col gap-1">
+            {
+              navItems.map((item) => (
+                <a
+                  href={item.href}
+                  data-nav-link
+                  data-section-id={item.section}
+                  class="mobile-nav-link nav-link rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </div>
+        </nav>
+      </header>
 
-        <div class="flex items-center gap-1 sm:gap-2">
-          <nav aria-label="Primary" class="hidden sm:flex items-center gap-1">
-            <a
-              href="/#about"
-              class="rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-            >
-              About
-            </a>
-            <a
-              href="/#projects"
-              class="rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-            >
-              Projects
-            </a>
-            <a
-              href="/#skills"
-              class="rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-            >
-              Skills
-            </a>
-            <a
-              href="/#achievements"
-              class="rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-            >
-              Achievements
-            </a>
-            <a
-              href="/#contact"
-              class="rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-            >
-              Contact
-            </a>
-          </nav>
+      <main id="main-content" class="flex-1">
+        <slot />
+      </main>
 
-          <button
-            id="theme-toggle"
-            type="button"
-            aria-label="Toggle color theme"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] cursor-pointer"
-          >
-            <svg
-              id="theme-icon-sun"
-              class="hidden h-4 w-4 dark:block"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+      <footer class="border-t border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur-md">
+        <div
+          class="mx-auto flex max-w-[960px] flex-col gap-3 px-4 py-5 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6"
+        >
+          <p class="text-[var(--text-faint)]">
+            © {new Date().getFullYear()} {PROFILE.name}
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors duration-150 hover:text-[var(--text)]"
             >
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2" />
-              <path d="M12 20v2" />
-              <path d="m4.93 4.93 1.41 1.41" />
-              <path d="m17.66 17.66 1.41 1.41" />
-              <path d="M2 12h2" />
-              <path d="M20 12h2" />
-              <path d="m6.34 17.66-1.41 1.41" />
-              <path d="m19.07 4.93-1.41 1.41" />
-            </svg>
-            <svg
-              id="theme-icon-moon"
-              class="block h-4 w-4 dark:hidden"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors duration-150 hover:text-[var(--text)]"
             >
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-            </svg>
-          </button>
-
-          <button
-            id="mobile-menu-toggle"
-            type="button"
-            aria-label="Toggle navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-nav"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] sm:hidden cursor-pointer"
-          >
-            <svg
-              class="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              LinkedIn
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              class="transition-colors duration-150 hover:text-[var(--text)]"
             >
-              <line x1="4" x2="20" y1="7" y2="7" />
-              <line x1="4" x2="20" y1="12" y2="12" />
-              <line x1="4" x2="20" y1="17" y2="17" />
-            </svg>
-          </button>
+              {PROFILE.email}
+            </a>
+          </div>
         </div>
-      </div>
-
-      <nav
-        id="mobile-nav"
-        aria-label="Mobile navigation"
-        class="hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 py-2 sm:hidden"
-      >
-        <div class="flex flex-col gap-1">
-          <a
-            href="/#about"
-            class="mobile-nav-link rounded-lg px-2.5 py-2 text-sm text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-          >
-            About
-          </a>
-          <a
-            href="/#projects"
-            class="mobile-nav-link rounded-lg px-2.5 py-2 text-sm text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-          >
-            Projects
-          </a>
-          <a
-            href="/#skills"
-            class="mobile-nav-link rounded-lg px-2.5 py-2 text-sm text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-          >
-            Skills
-          </a>
-          <a
-            href="/#achievements"
-            class="mobile-nav-link rounded-lg px-2.5 py-2 text-sm text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-          >
-            Achievements
-          </a>
-          <a
-            href="/#contact"
-            class="mobile-nav-link rounded-lg px-2.5 py-2 text-sm text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
-          >
-            Contact
-          </a>
-        </div>
-      </nav>
-    </header>
-
-    <main id="main-content" class="flex-1">
-      <slot />
-    </main>
-
-    <footer class="border-t border-[var(--border)] bg-[var(--bg)]">
-      <div
-        class="mx-auto flex max-w-[960px] flex-col gap-3 px-4 py-6 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6"
-      >
-        <p class="text-[var(--text-faint)]">
-          © {new Date().getFullYear()} {PROFILE.name}
-        </p>
-        <div class="flex flex-wrap items-center gap-4">
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors duration-150 hover:text-[var(--text)]"
-          >
-            GitHub
-          </a>
-          <a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors duration-150 hover:text-[var(--text)]"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={`mailto:${PROFILE.email}`}
-            class="transition-colors duration-150 hover:text-[var(--text)]"
-          >
-            {PROFILE.email}
-          </a>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
 
     <script>
       // Theme toggle (follows system first, remembers user choice)
@@ -321,25 +309,77 @@ const ogImageUrl = new URL('/og-image.png', Astro.site ?? 'https://akshay-portfo
         });
       });
 
-      // Gentle scroll reveal
-      const revealEls = document.querySelectorAll('.reveal');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Active navbar link highlighting
+      const navLinks = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
+      );
+      const sectionIds = Array.from(
+        new Set(navLinks.map((l) => l.dataset.sectionId).filter(Boolean))
+      ) as string[];
+      const observedSections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
 
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
+      function setActiveSection(activeId: string | null) {
+        navLinks.forEach((link) => {
+          const isMatch = activeId !== null && link.dataset.sectionId === activeId;
+          link.classList.toggle('is-active', isMatch);
+        });
+      }
+
+      if (observedSections.length > 0) {
+        const updateActiveFromScroll = () => {
+          const scrollMarker = window.scrollY + 140;
+          let current: string | null = null;
+          for (const sec of observedSections) {
+            if (sec.offsetTop <= scrollMarker) {
+              current = sec.id;
+            }
+          }
+          if (
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 24
+          ) {
+            current = observedSections[observedSections.length - 1].id;
+          }
+          setActiveSection(current);
+        };
+
+        window.addEventListener('scroll', updateActiveFromScroll, { passive: true });
+        updateActiveFromScroll();
+      }
+
+      // Lazy load Three.js, GSAP + ScrollTrigger, VanillaTilt, and 3D Tag Sphere
+      // after initial content is visible
+      const boot3D = () => {
+        import('../scripts/scene3d')
+          .then(({ initThreeScenes }) => initThreeScenes())
+          .catch(() => {});
+
+        import('../scripts/tagSphere')
+          .then(({ initTagSphere }) => initTagSphere())
+          .catch(() => {});
+
+        import('../scripts/animations')
+          .then(({ initAnimations }) => initAnimations())
+          .catch(() => {});
+      };
+
+      const scheduleBoot = () => {
+        const win = window as Window & {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        };
+        if (typeof win.requestIdleCallback === 'function') {
+          win.requestIdleCallback(boot3D, { timeout: 300 });
+        } else {
+          setTimeout(boot3D, 80);
+        }
+      };
+
+      if (document.readyState === 'complete') {
+        scheduleBoot();
       } else {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
-        );
-        revealEls.forEach((el) => observer.observe(el));
+        window.addEventListener('load', scheduleBoot, { once: true });
       }
     </script>
   </body>
